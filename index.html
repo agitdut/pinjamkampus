@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PinjamKampus — borrow, don't buy</title>
+<meta name="description" content="PinjamKampus: campus lending board with anti-conflict scheduling, one-time handover codes, and trust built from returning on time.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">PK</div>
+    <div>
+      <h1>PinjamKampus</h1>
+      <p>Borrow, don't buy — trust built from returning on time.</p>
+    </div>
+  </div>
+  <div class="head-actions">
+    <div class="me-chip" id="meChip" title="Your trust score"></div>
+    <span class="demo-date" id="demoDate"></span>
+    <button class="btn ghost" id="trustBtn" type="button">How trust works</button>
+    <button class="btn ghost" id="resetBtn" type="button">Reset demo</button>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Views">
+  <button role="tab" data-view="catalog" class="tab active" type="button">Catalog</button>
+  <button role="tab" data-view="loans" class="tab" type="button">My Loans <span class="badge" id="loansBadge"></span></button>
+  <button role="tab" data-view="owner" class="tab" type="button">Owner view <span class="badge" id="ownerBadge"></span></button>
+</nav>
+
+<main>
+  <section id="view-catalog" class="view active" aria-label="Catalog">
+    <div class="hero">
+      <h2>Need it once? Borrow it on campus.</h2>
+      <p>Tripods, lab coats, calculators — students already own them. PinjamKampus replaces the buried group chat with a schedule that cannot double-book, a one-time handover code, and a trust score earned by returning on time.</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <form class="filters" id="filters">
+      <label>Search <input type="search" id="fSearch" placeholder="tripod, calculator…"></label>
+      <label>Category <select id="fCategory"></select></label>
+      <label>Campus zone <select id="fZone"></select></label>
+      <label>Borrow from <input type="date" id="fFrom"></label>
+      <label>until <input type="date" id="fTo"></label>
+    </form>
+    <div class="grid" id="catalogGrid"></div>
+  </section>
+
+  <section id="view-loans" class="view" aria-label="My loans">
+    <div id="dueBanner"></div>
+    <h2 class="section-title">My loans</h2>
+    <div id="myLoans" class="stack"></div>
+  </section>
+
+  <section id="view-owner" class="view" aria-label="Owner view">
+    <h2 class="section-title">Requests for your items</h2>
+    <div id="ownerInbox" class="stack"></div>
+    <h2 class="section-title">Overdue with borrowers</h2>
+    <div id="ownerOverdue" class="stack"></div>
+    <h2 class="section-title">Demo owner simulation</h2>
+    <p class="hint">In the real app the item owner approves and confirms returns. In this one-device demo, requests <em>you</em> sent appear here so you can act as their owner and finish the full flow.</p>
+    <div id="ownerSim" class="stack"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" id="modalBox"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<footer>
+  <p>Local prototype with synthetic data — no accounts, no backend, no payments. Built for Cosmo Hacks 2026, College/University division. AI tools were used and are disclosed in the README.</p>
+</footer>
+
+<script src="logic.js"></script>
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
